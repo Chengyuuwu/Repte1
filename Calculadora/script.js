@@ -1,73 +1,78 @@
-
-// Selecciona la pantalla de la calculadora
+// Seleccionamos la pantalla
 const pantalla = document.getElementById("pantalla");
 
-// Patrón que reconoce dos números y un operador matemático
-const patron = /^\s*([+-]?\d+(?:\.\d+)?)\s*([+\-/%])\s([+-]?\d+(?:\.\d+)?)\s*$/;
+// Patrón para reconocer dos números y un operador
+const patron = /^\s*([+-]?\d+(?:\.\d+)?)\s*([+\-*/%])\s*([+-]?\d+(?:\.\d+)?)\s*$/;
 
 
-// Función para añadir números u operadores a la pantalla
+// Añadir números y operadores
 function agregar(valor) {
+
+    // Si aparece Error y pulsamos un número, limpiamos la pantalla
+    if (pantalla.value === "Error" && !isNaN(valor)) {
+        pantalla.value = "";
+    }
+
     pantalla.value += valor;
 }
 
 
-// Función para limpiar toda la pantalla
+// Limpiar pantalla
 function limpiar() {
     pantalla.value = "";
 }
 
 
-// Función para borrar el último carácter
+// Borrar último carácter
 function borrar() {
     pantalla.value = pantalla.value.slice(0, -1);
 }
 
 
-// Función para realizar el cálculo
+// Realizar operación
 function calcular() {
 
-    // Comprueba si la operación coincide con el patrón
+    // Comprobar si la operación coincide con el patrón
     const resultado = pantalla.value.match(patron);
 
-    // Si no coincide, muestra un error
-    if (!resultado) {
+    if (resultado === null) {
         pantalla.value = "Error";
         return;
     }
 
-    // Guarda los dos números y el operador
-    const numero1 = parseFloat(resultado[1]);
+    // Obtener los números y el operador
+    const numero1 = Number(resultado[1]);
     const operador = resultado[2];
-    const numero2 = parseFloat(resultado[3]);
+    const numero2 = Number(resultado[3]);
 
-    // Variable donde se guardará el resultado
     let total;
 
-    // Comprueba qué operación se debe realizar
-    switch (operador) {
-
-        case "+":
-            total = numero1 + numero2;
-            break;
-
-        case "-":
-            total = numero1 - numero2;
-            break;
-
-        case "/":
-            total = numero1 / numero2;
-            break;
-
-        case "%":
-            total = numero1 % numero2;
-            break;
+    // Realizar la operación correspondiente
+    if (operador === "+") {
+        total = numero1 + numero2;
     }
 
-    // Comprueba si el resultado es válido
-    if (!Number.isFinite(total)) {
-        pantalla.value = "Error";
-    } else {
+    else if (operador === "-") {
+        total = numero1 - numero2;
+    }
+
+    else if (operador === "*") {
+        total = numero1 * numero2;
+    }
+
+    else if (operador === "/") {
+        total = numero1 / numero2;
+    }
+
+    else if (operador === "%") {
+        total = numero1 % numero2;
+    }
+
+    // Mostrar el resultado
+    if (Number.isFinite(total)) {
         pantalla.value = total;
+    } else {
+        pantalla.value = "Error";
     }
+
 }
