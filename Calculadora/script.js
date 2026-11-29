@@ -1,64 +1,73 @@
-const patron = /^\s*([+-]?\d+(?:\.\d+)?)\s*([+\-/%])\s([+-]?\d+(?:\.\d+)?)\s*$/;
-/* Este patrón comprueba que la operación esté bien escrita.
-   ^ y $ indican el principio y el final del texto.
-   \s* permite espacios (o ninguno) entre los elementos.
-   ([+-]?\d+(?:\.\d+)?) representa un número (con signo opcional y decimales opcionales).
-   ([+\-*\/%]) representa UN operador: suma, resta, multiplicación, división o módulo.
-   Admite cosas como 3+5, 3 * 5, -4/8 o 3.5%2. */
 
+// Selecciona la pantalla de la calculadora
+const pantalla = document.getElementById("pantalla");
+
+// Patrón que reconoce dos números y un operador matemático
+const patron = /^\s*([+-]?\d+(?:\.\d+)?)\s*([+\-/%])\s([+-]?\d+(?:\.\d+)?)\s*$/;
+
+
+// Función para añadir números u operadores a la pantalla
+function agregar(valor) {
+    pantalla.value += valor;
+}
+
+
+// Función para limpiar toda la pantalla
+function limpiar() {
+    pantalla.value = "";
+}
+
+
+// Función para borrar el último carácter
+function borrar() {
+    pantalla.value = pantalla.value.slice(0, -1);
+}
+
+
+// Función para realizar el cálculo
 function calcular() {
 
-    let entrada = document.getElementById("operacion").value;
-    let salida = document.getElementById("resultado");
+    // Comprueba si la operación coincide con el patrón
+    const resultado = pantalla.value.match(patron);
 
-    try {
+    // Si no coincide, muestra un error
+    if (!resultado) {
+        pantalla.value = "Error";
+        return;
+    }
 
-        // Comprobamos si está vacío
-        if (entrada.trim() === "") {
-            throw new Error("No has escrito ninguna operación.");
-        }
+    // Guarda los dos números y el operador
+    const numero1 = parseFloat(resultado[1]);
+    const operador = resultado[2];
+    const numero2 = parseFloat(resultado[3]);
 
-        // Comprobamos si la operación está bien escrita
-        let partes = entrada.match(patron);
+    // Variable donde se guardará el resultado
+    let total;
 
-        if (partes === null) {
-            throw new Error("La operación está mal escrita.");
-        }
+    // Comprueba qué operación se debe realizar
+    switch (operador) {
 
-        // Obtenemos los números y el operador
-        let numero1 = Number(partes[1]);
-        let operador = partes[2];
-        let numero2 = Number(partes[3]);
-
-        // Calculamos según el operador
-        let total;
-
-        if (operador === "+") {
+        case "+":
             total = numero1 + numero2;
-        } else if (operador === "-") {
+            break;
+
+        case "-":
             total = numero1 - numero2;
-        } else if (operador === "*") {
-            total = numero1 * numero2;
-        } else if (operador === "/") {
-            if (numero2 === 0) {
-                throw new RangeError("No se puede dividir por 0.");
-            }
+            break;
+
+        case "/":
             total = numero1 / numero2;
-        } else if (operador === "%") {
-            if (numero2 === 0) {
-                throw new RangeError("El módulo no se puede hacer entre cero.");
-            }
+            break;
+
+        case "%":
             total = numero1 % numero2;
-        }
-
-        // Mostramos el resultado
-        salida.textContent = numero1 + " " + operador + " " + numero2 + " = " + total;
-
-    }
-    catch (error) {
-
-        salida.textContent = "ERROR: " + error.message;
-
+            break;
     }
 
+    // Comprueba si el resultado es válido
+    if (!Number.isFinite(total)) {
+        pantalla.value = "Error";
+    } else {
+        pantalla.value = total;
+    }
 }
