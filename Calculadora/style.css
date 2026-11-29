@@ -1,1 +1,265 @@
+<style>
+body {
+    /* Fondo negro */
+    background-color: black;
 
+    /* Pequeño brillo naranja oscuro en el centro */
+    background-image: radial-gradient(
+        ellipse 220px 150px at center,
+        rgba(255, 90, 20, 0.12) 0%,
+        rgba(255, 90, 20, 0.04) 50%,
+        transparent 100%
+    );
+
+    /* Centrar los elementos de la página */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    /* Ocupar toda la pantalla */
+    min-height: 100vh;
+    margin: 0;
+
+    /* Color de texto general */
+    color: white;
+
+    /* Fuente */
+    font-family: Arial, sans-serif;
+
+    /* Evitar que el contenido quede demasiado pegado */
+    gap: 15px;
+}
+
+
+/* FONDO DE LINEAS */
+
+body {
+    background-color: black;
+
+    background-image:
+        linear-gradient(rgba(255, 120, 40, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 120, 40, 0.07) 1px, transparent 1px);
+
+    background-size: 150px 150px;
+}
+
+/* Mantiene la calculadora por encima del fondo */
+
+h1, .calculadora {
+    position: relative;
+    z-index: 1;
+}
+
+/* TÍTULO */
+
+h1 {
+    /* Centrar el título */
+    text-align: center;
+
+    /* Separación */
+    margin: 0 0 10px 0;
+
+    /* Colocarlo por encima del fondo */
+    position: relative;
+    z-index: 1;
+}
+
+
+/* CUERPO DE LA CALCULADORA */
+
+.calculadora {
+    /* Tamaño de la calculadora */
+    width: 280px;
+
+    /* Colocarla por encima del fondo animado */
+    position: relative;
+    z-index: 1;
+
+    /* Espacio interior */
+    padding: 15px;
+
+    /* Efecto cristal */
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(15px);
+
+    /* Borde transparente */
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    /* Esquinas redondeadas */
+    border-radius: 20px;
+
+    /* Sombra discreta */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* PANTALLA */
+
+#pantalla {
+    /* Ocupar todo el ancho */
+    width: 100%;
+    height: 65px;
+
+    /* No sumar el padding al tamaño total */
+    box-sizing: border-box;
+
+    /* Separación con los botones */
+    margin-bottom: 8px;
+
+    /* Esquinas redondeadas */
+    border-radius: 15px;
+
+    /* Efecto cristal */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+
+    /* Borde */
+    border: 1px solid rgba(255, 255, 255, 0.20);
+
+    /* Texto */
+    color: white;
+    font-size: 28px;
+    text-align: right;
+
+    /* Espacio entre el texto y el borde */
+    padding: 10px;
+}
+
+
+/* TABLA Y CELDAS */
+
+table {
+    /* Evita que el contenido altere las columnas */
+    table-layout: fixed;
+
+    /* Ocupa el ancho disponible */
+    width: 100%;
+
+    /* Separación entre botones */
+    border-spacing: 6px;
+}
+
+
+/* BOTONES GENERALES */
+
+button {
+    /* Tamaño de los botones */
+    width: 100%;
+    height: 48px;
+
+    /* Texto */
+    font-size: 18px;
+    color: white;
+
+    /* Esquinas redondeadas */
+    border-radius: 15px;
+
+    /* Efecto cristal */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+
+    /* Borde */
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    /* Animación suave */
+    transition: 0.2s ease;
+
+    /* Cursor de botón */
+    cursor: pointer;
+}
+
+
+
+td button {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* EFECTO AL PASAR EL RATÓN */
+
+button:hover {
+    /* Aumentar ligeramente el brillo */
+    background: rgba(255, 255, 255, 0.16);
+
+    /* Brillo exterior */
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.10);
+
+    /* Aumentar ligeramente el tamaño */
+    transform: scale(1.05);
+}
+
+
+/* BOTONES NUMÉRICOS */
+
+.numero {
+    /* Color de texto */
+    color: white;
+}
+
+
+/* Efecto al pasar el ratón por los números */
+
+.numero:hover {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+
+/* OPERADORES Y BORRADO */
+
+.operador, .borrar {
+    /* Naranja pastel transparente */
+    background: rgba(255, 183, 120, 0.25);
+
+    /* Texto naranja pastel */
+    color: #FFD0A6;
+
+    /* Borde naranja */
+    border: 1px solid rgba(255, 183, 120, 0.4);
+}
+
+
+/* Brillo naranja al pasar el ratón */
+
+.operador:hover, .borrar:hover {
+    background: rgba(255, 183, 120, 0.4);
+    box-shadow: 0 0 15px rgba(255, 183, 120, 0.2);
+}
+
+
+/* Reducir el tamaño de DEL */
+
+#del {
+    font-size: 12px;
+}
+
+
+/* BOTÓN IGUAL */
+
+.igual {
+    /* Verde pastel */
+    background: rgba(144, 238, 144, 0.3);
+
+    /* Texto verde */
+    color: #B9F6CA;
+
+    /* Borde verde */
+    border: 1px solid rgba(144, 238, 144, 0.5);
+}
+
+
+/* Brillo verde al pasar el ratón */
+
+.igual:hover {
+    background: rgba(144, 238, 144, 0.45);
+    box-shadow: 0 0 15px rgba(144, 238, 144, 0.25);
+}
+
+
+/* EFECTO AL PULSAR */
+
+button:active {
+    /* El botón se encoge ligeramente */
+    transform: scale(0.95);
+}}</style>
