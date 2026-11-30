@@ -1,8 +1,6 @@
+
 // Seleccionamos la pantalla
 const pantalla = document.getElementById("pantalla");
-
-// Patrón para reconocer dos números y un operador
-const patron = /^\s*([+-]?\d+(?:\.\d+)?)\s*([+\-*/%])\s*([+-]?\d+(?:\.\d+)?)\s*$/;
 
 
 // Añadir números y operadores
@@ -32,47 +30,92 @@ function borrar() {
 // Realizar operación
 function calcular() {
 
-    // Comprobar si la operación coincide con el patrón
-    const resultado = pantalla.value.match(patron);
+    const texto = pantalla.value;
 
-    if (resultado === null) {
+    // Separar números y operadores
+    const partes = texto.match(/(?:\d+(?:\.\d*)?|\.\d+)|[+\-*/%]/g);
+
+    // Comprobar que la operación sea válida
+    if (partes === null || partes.join("") !== texto) {
         pantalla.value = "Error";
         return;
     }
 
-    // Obtener los números y el operador
-    const numero1 = Number(resultado[1]);
-    const operador = resultado[2];
-    const numero2 = Number(resultado[3]);
+    let posicion = 0;
 
-    let total;
+    // Leer números y signos
+    function numero() {
 
-    // Realizar la operación correspondiente
-    if (operador === "+") {
-        total = numero1 + numero2;
+        let signo = 1;
+
+        if (partes[posicion] === "-") {
+            signo = -1;
+            posicion++;
+        } else if (partes[posicion] === "+") {
+            posicion++;
+        }
+
+        const valor = Number(partes[posicion]);
+        posicion++;
+
+        return signo * valor;
     }
 
-    else if (operador === "-") {
-        total = numero1 - numero2;
+    // Multiplicaciones, divisiones y módulos
+    function multiplicar() {
+
+        let resultado = numero();
+
+        while (partes[posicion] === "*" ||
+               partes[posicion] === "/" ||
+               partes[posicion] === "%") {
+
+            const operador = partes[posicion];
+            posicion++;
+
+            const siguiente = numero();
+
+            if (operador === "*") {
+                resultado *= siguiente;
+            } else if (operador === "/") {
+                resultado /= siguiente;
+            } else {
+                resultado %= siguiente;
+            }
+        }
+
+        return resultado;
     }
 
-    else if (operador === "*") {
-        total = numero1 * numero2;
+    // Sumas y restas
+    function sumar() {
+
+        let resultado = multiplicar();
+
+        while (partes[posicion] === "+" ||
+               partes[posicion] === "-") {
+
+            const operador = partes[posicion];
+            posicion++;
+
+            const siguiente = multiplicar();
+
+            if (operador === "+") {
+                resultado += siguiente;
+            } else {
+                resultado -= siguiente;
+            }
+        }
+
+        return resultado;
     }
 
-    else if (operador === "/") {
-        total = numero1 / numero2;
-    }
+    const total = sumar();
 
-    else if (operador === "%") {
-        total = numero1 % numero2;
-    }
-
-    // Mostrar el resultado
-    if (Number.isFinite(total)) {
-        pantalla.value = total;
-    } else {
+    // Comprobar el resultado
+    if (posicion !== partes.length || !Number.isFinite(total)) {
         pantalla.value = "Error";
+    } else {
+        pantalla.value = total;
     }
-
 }
